@@ -81,3 +81,29 @@ This register is preserved as written; this note corrects one inference.
   ([record](../cloudflare/changes/2026-10-12-retire-mcp-surface.md)), and its owning
   repository retired the store the same day after exporting its keys
   ([bstack record](https://github.com/brandoriv-dev/bstack/blob/main/hosting/azure/changes/2026-10-12-retire-app-configuration-store.md)).
+
+## Correction (2026-11-28)
+
+This register is preserved as written; this note records later changes. Group
+membership below was not re-read live: the Azure CLI session used for the
+2026-11-28 audit had expired. Evidence is the linked repository records.
+
+- **`rg-agent-harness` is gone.** Terrarium was retired and its repository, Azure
+  resource group (all 7 resources) and Entra identity were deleted on 2026-10-09
+  ([record](../cloudflare/changes/2026-10-09-retire-terrarium-route.md)). The
+  `Terrarium - func-harness-46a2966d0128` registration
+  (`7d5814db-afdc-4090-a618-1b4be6fbc4ec`) listed above went with it. Terrarium
+  execution now runs as GitHub workflows in `brandoriv-dev/cicd`, with no Azure
+  resource group of its own.
+- **`appcs-bstack-brandoriv` was retired on 2026-10-12** (see the 2026-10-12
+  correction above), and Key Vault `kv-bstack-brandoriv` was retired on
+  2026-10-13 after bstack cut over to `kv-bstack-prod`
+  ([bstack record](https://github.com/brandoriv-dev/bstack/blob/main/hosting/azure/changes/2026-10-13-retire-kv-bstack-brandoriv.md)).
+- **bstack staging was removed on 2026-10-06** by Brandon
+  ([bstack record](https://github.com/brandoriv-dev/bstack/blob/main/hosting/azure/changes/2026-10-06-owner-run-cleanup-and-staging-removal.md)).
+- **Groups not listed above.** cicd owns `rg-brandoriv-ci-control` and
+  `rg-brandoriv-ci-runners` (cloud CI backup, deployed 2026-10-10); see
+  [cicd hosting/azure](https://github.com/brandoriv-dev/cicd/blob/main/hosting/azure/README.md).
+
+Groups in use as of these records: `rg-bstack`, `rg-morningpilot`, `rg-ledger`,
+`rg-moss`, `rg-brandoriv-ci-control`, `rg-brandoriv-ci-runners`.
