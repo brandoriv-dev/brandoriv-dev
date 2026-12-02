@@ -39,6 +39,7 @@ For credential changes, record setting names such as `MCP_BEARER_TOKEN` or
 authenticated Connect-view contents, session cookies, or full token responses.
 
 <!-- records:begin -->
+- [Remove the Ledger proxy and Moss catalog routes from the shared Worker](2026-12-02-retire-ledger-and-moss-routes.md)
 - [Remove the retired MCP surface and its policy binding from the shared Worker](2026-10-12-retire-mcp-surface.md)
 - [Deploy the MCP retirement and delete the empty policy KV namespace](2026-10-12-deploy-mcp-retirement-and-delete-policies-kv.md)
 - [Remove the retired Terrarium upstream from the shared Worker](2026-10-09-retire-terrarium-route.md)

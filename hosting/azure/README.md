@@ -19,7 +19,9 @@ target:
 - [MCP authentication baseline](../cloudflare/changes/2026-09-12-authentication-baseline.md)
   records the retired MCP's Microsoft application requirements.
 - [Synchronize the website with the deployed Moss revision](../cloudflare/changes/2026-10-03-moss-release-synchronization.md)
-  depends on Azure source `func-moss-7b5a92e0b4c1` in `rg-moss`.
+  depended on Azure source `func-moss-7b5a92e0b4c1` in `rg-moss`; the `/moss` route and
+  that dependency were removed by the
+  [2026-12-02 record](../cloudflare/changes/2026-12-02-retire-ledger-and-moss-routes.md).
 
 ## History
 

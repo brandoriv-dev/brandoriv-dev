@@ -9,10 +9,7 @@ What remains:
 
 | File | Purpose |
 |---|---|
-| `worker.ts` | Worker entry: `/mcp*` 410 tombstone, `/ledger` proxy, `/moss` catalog, static assets |
-| `harness.ts`, `harness-test.mjs` | The `/ledger` transport proxy and its tests (`bun run harness:test`) |
-| `moss-catalog-check.mjs`, `moss-catalog-test.mjs` | Moss bundle integrity and live-release gate (`bun run moss:check`, `moss:live`, `moss:test`) |
-| `vendor-moss.mjs` | Re-vendors the Moss catalog into `public/moss` |
+| `worker.ts` | Worker entry: `/mcp*` 410 tombstone, static assets for everything else (`/ledger` and `/moss` were removed and now 404) |
 | `route-smoke.mjs` | Route status smoke test against `wrangler dev` (`bun run routes:smoke`) |
 
 ## Historical notes

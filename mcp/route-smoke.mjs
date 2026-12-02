@@ -1,7 +1,6 @@
 // Route smoke test against a running Worker (wrangler dev serving the built dist/).
-// Start the Worker with an empty LEDGER_ORIGIN so /ledger answers without Azure:
 //
-//   bunx wrangler dev --local --port 8791 --var LEDGER_ORIGIN:
+//   bunx wrangler dev --local --port 8791
 //   ROUTE_SMOKE_URL=http://127.0.0.1:8791 node mcp/route-smoke.mjs
 import assert from "node:assert/strict";
 
@@ -28,20 +27,6 @@ await check("portfolio home", "GET", "/", 200, async (response) => {
   assert.match(await response.text(), /Brandon Rivera/);
 });
 
-await check("Moss bare route redirects to its directory", "GET", "/moss?page=structure", 308, (response) => {
-  assert.equal(response.headers.get("Location"), "/moss/?page=structure");
-});
-await check("Moss catalog with security headers", "GET", "/moss/", 200, async (response) => {
-  assert.match(response.headers.get("Content-Security-Policy") ?? "", /frame-ancestors 'none'/);
-  assert.equal(response.headers.get("X-Frame-Options"), "DENY");
-  assert.equal(response.headers.get("Cache-Control"), "no-store");
-  assert.match(await response.text(), /<base href="\/moss\/">/);
-});
-await check("Moss asset", "GET", "/moss/vendor.json", 200);
-await check("Moss rejects writes", "POST", "/moss/", 405, (response) => {
-  assert.equal(response.headers.get("Allow"), "GET, HEAD");
-});
-
 for (const [method, path] of [["GET", "/mcp"], ["POST", "/mcp"], ["GET", "/mcp/"], ["GET", "/mcp/anything"], ["GET", "/mcp/health"]]) {
   await check(`retired MCP tombstone ${path}`, method, path, 410, async (response) => {
     assert.equal(response.headers.get("Cache-Control"), "no-store");
@@ -53,8 +38,9 @@ await check("retired MCP tombstone HEAD", "HEAD", "/mcp", 410, async (response) 
 });
 
 await check("retired Harness has no route", "GET", "/harness", 404);
-await check("Ledger without a configured origin", "GET", "/ledger", 503, async (response) => {
-  assert.equal(await response.text(), "Ledger is not configured.");
-});
+// Ledger and Moss were retired with their Azure back ends; they are plain 404s, not tombstones.
+for (const path of ["/ledger", "/ledger/", "/moss", "/moss/", "/moss/vendor.json"]) {
+  await check(`retired ${path} has no route`, "GET", path, 404);
+}
 
 console.log(`Route smoke passed (${checks} checks against ${base}).`);
