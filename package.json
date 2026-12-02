@@ -5,11 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run moss:live && bun run worker:check && bun run harness:test && astro check && astro build",
-    "moss:check": "node mcp/moss-catalog-check.mjs",
-    "moss:live": "node mcp/moss-catalog-check.mjs --against-live",
-    "moss:test": "node mcp/moss-catalog-test.mjs",
-    "harness:test": "node mcp/harness-test.mjs",
+    "build": "bun run worker:check && astro check && astro build",
     "deploy": "bun run build && wrangler deploy",
     "worker:check": "tsc --noEmit -p mcp/tsconfig.json",
     "routes:smoke": "node mcp/route-smoke.mjs",

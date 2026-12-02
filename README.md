@@ -32,23 +32,14 @@ bun run preview    # serve the production build
 `wrangler.jsonc` deploys `dist/` as Workers static assets behind one Worker
 (`mcp/worker.ts`; the directory name predates the MCP retirement):
 
-- `/ledger` proxies to the private Ledger Azure Function App (`LEDGER_ORIGIN`),
-  which keeps its own Microsoft Entra sign-in (EasyAuth). The proxy in
-  `mcp/harness.ts` only transports requests: it canonicalises the host, forwards
-  Azure session cookies and nothing else, sets fixed `X-Ledger-Forwarded-Host/Proto`
-  headers, rewrites redirects and cookie paths back under `/ledger`, and forbids
-  caching. An empty origin answers 503. The application lives in the sibling
-  `ledger` repository.
-- `/moss` serves the vendored Moss catalog from `public/moss` with strict security
-  headers (`node mcp/vendor-moss.mjs ../moss` re-vendors it; `bun run moss:live`
-  checks it against the live Moss release).
 - `/mcp` and every `/mcp/` subroute return a permanent HTTP 410. The personal MCP
   server and its dashboard were retired on 2026-10-12; their source remains in Git
   history before that date.
-- `/harness` (Terrarium, retired 2026-10-09) has no route and returns 404.
+- `/harness` (Terrarium, retired 2026-10-09), `/ledger` and `/moss` (both retired
+  2026-12 with their Azure back ends) have no route and return 404.
 
 `bun run routes:smoke` asserts these statuses against a running
-`bunx wrangler dev --local --port 8791 --var LEDGER_ORIGIN:` after `bun run build`.
+`bunx wrangler dev --local --port 8791` after `bun run build`.
 
 ## Project layout
 
