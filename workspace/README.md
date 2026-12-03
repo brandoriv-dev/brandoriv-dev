@@ -20,7 +20,7 @@ session for these commands; no executable override or ownership bypass is needed
 
 ```powershell
 & ./scripts/workspace-manager.ps1 -Mode audit
-& ./scripts/workspace-manager.ps1 -Mode new-task -Repository moss
+& ./scripts/workspace-manager.ps1 -Mode new-task -Repository brandoriv-dev
 & ./scripts/workspace-manager.ps1 -Mode resume -TaskId <task-id>
 & ./scripts/workspace-manager.ps1 -Mode cleanup
 & ./scripts/workspace-manager.ps1 -Mode cleanup -TaskId <task-id>
@@ -104,10 +104,10 @@ Resume uses the exact TaskId, checks the clone's branch and origin, and refuses
 to claim a live lease. An existing retained local handoff can be reopened without
 creating another branch. It preserves existing files and stashes.
 
-The source manifest registers `savor` at the audit-only `C:\Workbench\savor`
-baseline with remote `https://github.com/brandoriv-dev/savor.git`. Install the
-checked source manifest before allocating `-Repository savor`; the source entry
-alone does not change installed configuration or grant CI/App/runner permissions.
+The source manifest registers the remaining audit-only baselines under
+`C:\Workbench`: `brandoriv-dev`, `bstack`, and `cicd`. Install the checked
+source manifest before allocating a `-Repository`; the source entry alone
+does not change installed configuration or grant CI/App/runner permissions.
 
 Allocation and resume allow up to 30 seconds for the keeper to acquire its
 exclusive lock. A loaded workstation can take longer than five seconds to
