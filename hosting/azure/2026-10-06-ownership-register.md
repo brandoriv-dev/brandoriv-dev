@@ -1,5 +1,13 @@
 # Azure resource ownership register
 
+> **Update 2026-12-14 — superseded in part as of 2026-12-02.**
+> By that date, `rg-moss`, `rg-ledger`, `rg-morningpilot`, and
+> `rg-agent-harness` and the Bullfrog, Moss, Slow and Steady, and Terrarium
+> repositories had been deleted. Only `rg-bstack` remains of the groups
+> in the table below. See the [bstack Azure inventory](https://github.com/brandoriv-dev/bstack/blob/main/docs/hosting/azure/2026-10-03-inventory.md).
+> The current state of the retired projects' Entra registrations was not
+> re-verified for this update.
+
 Record version: 1.0.0
 Observed at (UTC, ISO 8601): 2026-10-06T11:15Z to 2026-10-06T11:30Z
 Subscription: `a3fefd88-bd76-40bf-9f2b-6f87dc707790`
