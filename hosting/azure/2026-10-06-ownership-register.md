@@ -1,5 +1,16 @@
 # Azure resource ownership register
 
+> **Update 2026-12-14**
+> The table and the “Groups in use” list below are historical and describe
+> 2026-10-06. The resource groups `rg-moss`, `rg-ledger`, and
+> `rg-morningpilot` and the repositories `moss`, `slow-and-steady`, and
+> `bullfrog` were deleted by 2026-12-02 (still absent when re-checked
+> 2026-12-14). The `rg-agent-harness` resource group and the `terrarium`
+> repository were deleted earlier, on 2026-10-09, and were still absent when
+> re-checked 2026-12-14. See the [bstack Azure inventory](https://github.com/brandoriv-dev/bstack/blob/main/docs/hosting/azure/2026-10-03-inventory.md).
+> The current state of the retired projects' Entra registrations was not
+> re-verified for this update.
+
 Record version: 1.0.0
 Observed at (UTC, ISO 8601): 2026-10-06T11:15Z to 2026-10-06T11:30Z
 Subscription: `a3fefd88-bd76-40bf-9f2b-6f87dc707790`
@@ -24,7 +35,7 @@ Evidence: read-only Azure CLI (`az group list`, `az resource list`, `az ad app l
 
 | Group | Resources | Repository / association | Change since 2026-10-03 |
 |---|---:|---|---|
-| `rg-bstack` | 17 | [bstack](https://github.com/brandoriv-dev/bstack/blob/main/Azure/2026-10-03-inventory.md) | 28 → 17 after bstack's own cleanup, including staging; bstack's records own the details |
+| `rg-bstack` | 17 | [bstack](https://github.com/brandoriv-dev/bstack/blob/main/docs/hosting/azure/2026-10-03-inventory.md) | 28 → 17 after bstack's own cleanup, including staging; bstack's records own the details |
 | `rg-morningpilot` | 8 | [Bullfrog](https://github.com/brandoriv-dev/bullfrog/blob/main/Azure/2026-10-03-inventory.md) | 9 → 8: unused Smart Detection action group deleted 2026-10-06 ([Bullfrog PR #43](https://github.com/brandoriv-dev/bullfrog/pull/43)) |
 | `rg-agent-harness` | 7 | [Terrarium](https://github.com/brandoriv-dev/terrarium/blob/main/Azure/2026-10-03-inventory.md) | Unchanged count |
 | `rg-ledger` | 7 | [Slow and Steady](https://github.com/brandoriv-dev/slow-and-steady/blob/main/Azure/2026-10-03-inventory.md) | Unchanged count; kept, because Brandon is returning to the project |

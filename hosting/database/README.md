@@ -2,9 +2,9 @@
 
 Documentation format version: **1.0.0**. Application/schema versions are separate.
 Repository: [brandoriv-dev/brandoriv-dev](https://github.com/brandoriv-dev/brandoriv-dev).
-Latest inventory: [2026-10-03](2026-10-03-inventory.md). Hosting: [Azure](../azure/README.md).
+Historical inventory: [2026-10-03](2026-10-03-inventory.md). Hosting: [Azure](../azure/README.md).
 
-No dedicated Azure database is assigned to this repository by this audit. Application stores belong to bstack, Bullfrog, Terrarium and Slow and Steady; see the ownership register.
+No dedicated Azure database is assigned to this repository by this audit. The Bullfrog, Terrarium and Slow and Steady stores were retired and their repositories had been deleted by 2026-12-02. The remaining application stores documented here belong to bstack. See the [bstack Azure inventory](https://github.com/brandoriv-dev/bstack/blob/main/docs/hosting/azure/2026-10-03-inventory.md).
 
 ## Maintenance
 
