@@ -4,7 +4,7 @@
 > The table and the “Groups in use” list below are historical and describe
 > 2026-10-06. The resource groups `rg-moss`, `rg-ledger`, and
 > `rg-morningpilot` and the repositories `moss`, `slow-and-steady`, and
-> `bullfrog` were deleted on 2026-12-02 (still absent when re-checked
+> `bullfrog` were deleted by 2026-12-02 (still absent when re-checked
 > 2026-12-14). The `rg-agent-harness` resource group and the `terrarium`
 > repository were deleted earlier, on 2026-10-09, and were still absent when
 > re-checked 2026-12-14. See the [bstack Azure inventory](https://github.com/brandoriv-dev/bstack/blob/main/docs/hosting/azure/2026-10-03-inventory.md).
