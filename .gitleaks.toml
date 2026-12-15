@@ -1,0 +1,9 @@
+# Extends the default gitleaks rules. The only allowlist entry covers SHA-256
+# digests of tokens.css stored in Moss vendor manifests (false positives).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 digests of tokens.css in Moss vendor manifests"
+targetRules = ["generic-api-key"]
+paths = ['''public/(mcp/)?moss/.*vendor\.json''']
