@@ -30,7 +30,7 @@
 // across routine green deployments. That belongs in CI deployment receipts.
 //
 // Portable on purpose: no dependencies, same behaviour under node and bun, so the
-// file drops into terrarium, slow-and-steady, moss and bullfrog unchanged.
+// file drops into any repository that keeps change records unchanged.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
