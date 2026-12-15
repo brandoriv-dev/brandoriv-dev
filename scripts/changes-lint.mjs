@@ -241,9 +241,12 @@ for (const dir of dirs) {
 
     if (values.when && values.when !== 'unknown') {
       const lead = values.when.replace(/`/g, '').split(/[ ;(]/)[0];
+      // Round-trip the date alone so time zone offsets cannot shift the calendar day.
+      const date = lead.slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}/.test(lead)) fail(file, `"When (UTC)" must start with an ISO 8601 UTC date, found "${values.when}"`);
-      else if (Number.isNaN(Date.parse(lead))) fail(file, `"When (UTC)" is not a real date: "${values.when}"`);
-      else if (state && HAS_PRIOR_STATE.has(state) && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(lead)) {
+      else if (Number.isNaN(Date.parse(lead)) || new Date(date).toJSON()?.slice(0, 10) !== date) {
+        fail(file, `"When (UTC)" is not a real date: "${values.when}"`);
+      } else if (state && HAS_PRIOR_STATE.has(state) && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(lead)) {
         // Several production deploys happen per day here and filenames are date-only.
         fail(file, `"When (UTC)" needs a full timestamp once a change is applied, found "${values.when}"`);
       }

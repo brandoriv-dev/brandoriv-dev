@@ -78,6 +78,9 @@ check("blocked with a named gap passes", {
 // Rollback is what the journal is for.
 check("an applied record without Previous fails", { "2026-09-25-widget.md": swap("- Previous: 11111111-aaaa\n", "") }, /rollback depends on it/);
 check("a date-only timestamp on an applied change fails", { "2026-09-25-widget.md": swap("When (UTC): 2026-09-25T04:10:00Z", "When (UTC): 2026-09-25") }, /needs a full timestamp/);
+check("February 30 fails", { "2026-09-25-widget.md": swap("2026-09-25", "2026-02-30") }, /is not a real date/);
+check("February 29 fails in a common year", { "2026-09-25-widget.md": swap("2026-09-25", "2026-02-29") }, /is not a real date/);
+check("February 29 passes in a leap year", { "2028-02-29-widget.md": swap("2026-09-25", "2028-02-29") }, null);
 check("selective records may have routine deployments between them", {
   "2026-09-25-a.md": GOOD,
   "2026-09-25-b.md": swap("When (UTC): 2026-09-25T04:10:00Z", "When (UTC): 2026-09-25T05:00:00Z").replace("Previous: 11111111-aaaa", "Previous: 11111111-aaaa").replace("Deployed: 22222222-bbbb", "Deployed: 33333333-cccc")
