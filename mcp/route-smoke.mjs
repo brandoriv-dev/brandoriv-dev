@@ -8,12 +8,13 @@ const base = process.env.ROUTE_SMOKE_URL || "http://127.0.0.1:8791";
 let checks = 0;
 
 async function check(name, method, path, expectStatus, inspect) {
-  const response = await fetch(new URL(path, base), {
-    method,
-    redirect: "manual",
-    ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: "{}" } : {}),
-  });
   try {
+    const response = await fetch(new URL(path, base), {
+      method,
+      redirect: "manual",
+      signal: AbortSignal.timeout(10_000),
+      ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: "{}" } : {}),
+    });
     assert.equal(response.status, expectStatus, `${method} ${path}`);
     if (inspect) await inspect(response);
   } catch (error) {
